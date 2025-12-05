@@ -48,7 +48,6 @@ propolis_types = { path = "crates/propolis-types" }
 rfb = { path = "crates/rfb" }
 rgb_frame = { path = "crates/rgb-frame" }
 viona_api = { path = "crates/viona-api" }
-viona_api_sys = { path = "crates/viona-api/sys" }
 
 # Public library crates
 propolis = { path = "lib/propolis", default-features = false }
