@@ -46,6 +46,7 @@ cpuid_profile_config = { path = "crates/cpuid-profile-config" }
 dladm = { path = "crates/dladm" }
 nvpair = { path = "crates/nvpair" }
 nvpair_sys = { path = "crates/nvpair/sys" }
+pbind = { path = "crates/pbind" }
 propolis_types = { path = "crates/propolis-types" }
 rfb = { path = "crates/rfb" }
 rgb_frame = { path = "crates/rgb-frame" }

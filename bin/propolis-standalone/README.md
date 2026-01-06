@@ -17,6 +17,9 @@ cpus = 4
 bootrom = "/path/to/bootrom/OVMF_CODE.fd"
 memory = 1024
 
+# Bind vCPUs to the highest-numbered online CPUs (default "any" leaves them unbound)
+# cpu_binding = "upper-half"
+
 # Exit propolis-standalone process with <code> if instance halts (default: 0)
 # exit_on_halt = <code>
 
