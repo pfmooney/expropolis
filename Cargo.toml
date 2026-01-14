@@ -17,6 +17,8 @@ default-members = [
   "xtask",
 ]
 
+# Header checks require an illumos-gate checkout. Run them separately
+# with tools/check_headers.
 exclude = [
   "crates/bhyve-api/header-check",
   "crates/nvpair/header-check",
