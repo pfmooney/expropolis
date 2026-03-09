@@ -6,7 +6,7 @@
 //!
 //! We model virtio devices as (virtual) PCI devices, using the virtio PCI
 //! transport mechanism as defined in the VirtIO 1.2 specification.
-//! Currently we expose drivers for virtio-net and virtio-block.
+//! Currently we expose drivers for virtio-net, virtio-block, and virtio-vsock.
 
 use bitflags::bitflags;
 
@@ -17,6 +17,10 @@ pub mod block;
 pub mod pci;
 mod queue;
 pub mod viona;
+pub mod vsock;
+
+#[cfg(test)]
+pub mod testutil;
 
 use crate::common::RWOp;
 use crate::hw::pci as pci_hw;
@@ -25,6 +29,7 @@ use queue::VirtQueue;
 
 pub use block::PciVirtioBlock;
 pub use viona::PciVirtioViona;
+pub use vsock::PciVirtioSock;
 
 bitflags! {
     pub struct LegacyFeatures: u64 {
@@ -161,6 +166,7 @@ impl DeviceId {
         match self {
             Self::Network => Ok(pci_hw::bits::CLASS_NETWORK),
             Self::Block | Self::NineP => Ok(pci_hw::bits::CLASS_STORAGE),
+            Self::Socket => Ok(pci_hw::bits::CLASS_UNCLASSIFIED),
             _ => Err(self),
         }
     }
@@ -224,6 +230,7 @@ pub trait VirtioIntr: Send + 'static {
     fn read(&self) -> VqIntr;
 }
 
+#[derive(Debug)]
 pub enum VqChange {
     /// Underlying virtio device has been reset
     Reset,
