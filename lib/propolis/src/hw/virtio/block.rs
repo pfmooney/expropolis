@@ -199,7 +199,7 @@ impl block::DeviceQueue for BlockVq {
                         rid, off as u64, sz as u64,
                     ));
                     Ok((
-                        block::Request::new_discard(off, sz),
+                        block::Request::new_discard(vec![(off, sz)]),
                         CompletionToken { rid, chain },
                         None,
                     ))

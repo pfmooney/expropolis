@@ -228,7 +228,8 @@ pub fn block_backend(
                 }
                 None => NonZeroUsize::new(DEFAULT_WORKER_COUNT).unwrap(),
             };
-            block::FileBackend::create(&parsed.path, opts, workers).unwrap()
+            block::FileBackend::create(&parsed.path, opts, workers, log.clone())
+                .unwrap()
         }
         "mem-async" => {
             let parsed: MemAsyncConfig = opt_deser(&be.options).unwrap();
