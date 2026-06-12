@@ -4,3 +4,7 @@
 debug.out
 core
 out/
+
+# ACPI debug output
+*.dat
+*.dsl

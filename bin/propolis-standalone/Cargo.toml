@@ -42,3 +42,4 @@ pbind.workspace = true
 
 [features]
 default = []
+acpi-debug = ["propolis/acpi-debug"]
