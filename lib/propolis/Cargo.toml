@@ -42,6 +42,10 @@ nix.workspace = true
 itertools.workspace = true
 static_assertions = "1.1.0"
 
+[build-dependencies]
+anyhow.workspace = true
+vergen-git2.workspace = true
+
 [dev-dependencies]
 crossbeam-channel.workspace = true
 tempfile.workspace = true
