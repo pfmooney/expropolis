@@ -87,10 +87,6 @@ fn main() {
         "VMM_PATH_PREFIX" => true,
         "VMM_CTL_PATH" => true,
 
-        // This was recently hidden from userspace.
-        // We expose our own copy for now for us as a constraint.
-        "VM_MAXCPU" => true,
-
         // Do not bother checking the version definition define if we are
         // assuming the source is from a different version.
         "VMM_CURRENT_INTERFACE_VERSION"
@@ -152,6 +148,13 @@ fn main() {
         ("vm_memseg", "name") => true,
 
         _ => false,
+    });
+
+    cfg.type_name(|ty, is_struct, is_union| match ty {
+        t @ "x2apic_state" => format!("enum {t}"),
+        t if is_struct => format!("struct {t}"),
+        t if is_union => format!("union {t}"),
+        t => t.to_string(),
     });
 
     cfg.generate("../sys/src/lib.rs", "main.rs");

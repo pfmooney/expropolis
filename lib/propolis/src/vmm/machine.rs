@@ -243,11 +243,29 @@ impl Builder {
     /// Sets the maximum number of CPUs for the machine.
     pub fn max_cpus(mut self, max: u16) -> Result<Self> {
         if max == 0 || max > MAXCPU as u16 {
-            Err(Error::new(ErrorKind::InvalidInput, "maxcpu out of range"))
-        } else {
-            self.max_cpu = max;
-            Ok(self)
+            return Err(Error::new(
+                ErrorKind::InvalidInput,
+                "maxcpu out of range",
+            ));
         }
+
+        // Older hosts can have a lower limit than userspace. Query the
+        // actual VM since different kernels can share an API version.
+        let mut topo = bhyve_api::vm_cpu_topology::default();
+        let hdl = self.inner_hdl.as_ref().unwrap();
+        // Safety: VM_GET_TOPOLOGY writes one vm_cpu_topology.
+        unsafe { hdl.ioctl(bhyve_api::VM_GET_TOPOLOGY, &mut topo) }?;
+        if max > topo.maxcpus {
+            return Err(Error::new(
+                ErrorKind::InvalidInput,
+                format!(
+                    "requested {max} vCPUs, host limit is {}",
+                    topo.maxcpus
+                ),
+            ));
+        }
+        self.max_cpu = max;
+        Ok(self)
     }
 
     /// Sets the guest-hypervisor interface to supply to this machine's vCPUs.

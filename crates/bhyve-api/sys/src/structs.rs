@@ -7,6 +7,10 @@ use std::os::raw::{c_int, c_uint, c_void};
 
 use libc::size_t;
 
+// Can't `crate::` because ctest2 can't parse that. Can't `use bhyve_api_sys::`
+// for.. not sure why? So `super::` will do.
+use super::x2apic_state;
+
 // 3:0 - segment type
 /// Descriptor type flag (0 = system, 1 = code/data)
 pub const SEG_ACCESS_S: u32 = 1 << 4;
@@ -197,6 +201,15 @@ pub struct vm_devmem_offset {
 }
 
 #[repr(C)]
+#[derive(Copy, Clone, Default)]
+pub struct vm_cpu_topology {
+    pub sockets: u16,
+    pub cores: u16,
+    pub threads: u16,
+    pub maxcpus: u16,
+}
+
+#[repr(C)]
 #[derive(Copy, Clone)]
 pub struct vm_register {
     pub cpuid: c_int,
@@ -285,6 +298,13 @@ pub struct vm_capability {
 #[derive(Copy, Clone, Default)]
 pub struct vm_nmi {
     pub cpuid: c_int,
+}
+
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct vm_x2apic {
+    pub cpuid: c_int,
+    pub state: x2apic_state,
 }
 
 #[repr(C)]
