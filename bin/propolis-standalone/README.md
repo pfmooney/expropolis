@@ -14,6 +14,9 @@ Example configuration:
 [main]
 name = "testvm"
 cpus = 4
+# The default single_socket topology uses SMT and requires an even vCPU count.
+# For one vCPU or other odd counts, use one single-threaded socket per vCPU.
+# cpu_topology = "legacy_single_thread_sockets"
 bootrom = "/path/to/bootrom/OVMF_CODE.fd"
 memory = 1024
 
